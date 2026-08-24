@@ -1,7 +1,7 @@
 #!/usr/bin/env -S npx tsx
 
-import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
+import { constants } from "node:fs";
+import { access, chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   CONFIG_DIR,
@@ -92,7 +92,17 @@ async function show(): Promise<void> {
 }
 
 async function check(): Promise<void> {
-  const browser = spawnSync("ego-browser", ["--version"], { encoding: "utf8" });
+  let browserInstalled = false;
+  for (const directory of (process.env.PATH ?? "").split(":")) {
+    if (!directory) continue;
+    try {
+      await access(join(directory, "ego-browser"), constants.X_OK);
+      browserInstalled = true;
+      break;
+    } catch {
+      // Continue through PATH without launching the browser.
+    }
+  }
   let filesReady = true;
   let env = "";
   try {
@@ -102,7 +112,6 @@ async function check(): Promise<void> {
     filesReady = false;
   }
   const keyConfigured = /^SOCIALFETCH_API_KEY=.+$/mu.test(env) && !/^SOCIALFETCH_API_KEY=replace_me$/mu.test(env);
-  const browserInstalled = browser.status === 0;
   process.stdout.write(`${JSON.stringify({
     ego_browser: { installed: browserInstalled },
     socialfetch_api_key: { configured: keyConfigured },

@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const checkpointScript = join(root, "skills/content-radar/scripts/checkpoint.ts");
+const checkpointScript = join(root, "plugins/content-radar/skills/content-radar/scripts/checkpoint.ts");
 
 function run(args, options = {}) {
   return spawnSync("npx", ["--yes", "tsx", checkpointScript, ...args], {

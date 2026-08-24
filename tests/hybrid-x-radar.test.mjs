@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const script = join(root, "skills/content-radar/scripts/x/hybrid.ts");
+const script = join(root, "plugins/content-radar/skills/content-radar/scripts/x/hybrid.ts");
 
 function run(args, input) {
   return spawnSync("npx", ["--yes", "tsx", script, ...args], { encoding: "utf8", input });

@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
-const script = join(root, "skills/content-radar/scripts/period.ts");
+const script = join(root, "plugins/content-radar/skills/content-radar/scripts/period.ts");
 
 function run(args) {
   return spawnSync("npx", ["tsx", script, ...args], { cwd: root, encoding: "utf8" });

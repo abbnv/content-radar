@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "platforms": {
+    "x": { "skipped": true, "sources": [] },
+    "telegram": { "skipped": false, "sources": [] },
+    "youtube": { "skipped": false, "sources": [] },
+    "site": { "skipped": true, "sources": [] }
+  }
+}

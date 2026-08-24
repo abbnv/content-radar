@@ -7,8 +7,8 @@ const root = new URL("..", import.meta.url).pathname;
 const read = (path) => readFile(join(root, path), "utf8");
 
 test("setup follows browser, key, topics, sources, tests, scoring, and first-run order", async () => {
-  const setup = await read("skills/content-radar-setup/SKILL.md");
-  const flow = await read("skills/content-radar-setup/references/setup-flow.md");
+  const setup = await read("plugins/content-radar/skills/content-radar-setup/SKILL.md");
+  const flow = await read("plugins/content-radar/skills/content-radar-setup/references/setup-flow.md");
   const ordered = [
     "ego-browser",
     "SOCIALFETCH_API_KEY",
@@ -32,14 +32,14 @@ test("setup follows browser, key, topics, sources, tests, scoring, and first-run
 });
 
 test("every platform source prompt explicitly supports Пропустить", async () => {
-  const flow = await read("skills/content-radar-setup/references/setup-flow.md");
+  const flow = await read("plugins/content-radar/skills/content-radar-setup/references/setup-flow.md");
   for (const platform of ["X", "Telegram", "YouTube", "Site"]) {
     assert.match(flow, new RegExp(`${platform}[^#]+Пропустить`, "isu"));
   }
 });
 
 test("browser setup treats ego-browser as external and verifies first-run onboarding", async () => {
-  const flow = await read("skills/content-radar-setup/references/setup-flow.md");
+  const flow = await read("plugins/content-radar/skills/content-radar-setup/references/setup-flow.md");
   assert.match(flow, /command -v ego-browser/u);
   assert.match(flow, /https:\/\/lite\.ego\.app\//u);
   assert.match(flow, /~\/\.local\/bin/u);
@@ -48,7 +48,7 @@ test("browser setup treats ego-browser as external and verifies first-run onboar
 });
 
 test("source management exposes show, add, remove, enable, disable, validate, and propose prompts", async () => {
-  const skill = await read("skills/content-radar-sources/SKILL.md");
+  const skill = await read("plugins/content-radar/skills/content-radar-sources/SKILL.md");
   for (const command of ["покажи источники", "добавь источник", "удали источник", "включи источник", "отключи источник", "проверь источники", "предложи источники"]) {
     assert.match(skill, new RegExp(command, "iu"));
   }
@@ -57,8 +57,8 @@ test("source management exposes show, add, remove, enable, disable, validate, an
 });
 
 test("both companion skills have valid UI prompts that name the skill", async () => {
-  const setup = await read("skills/content-radar-setup/agents/openai.yaml");
-  const sources = await read("skills/content-radar-sources/agents/openai.yaml");
+  const setup = await read("plugins/content-radar/skills/content-radar-setup/agents/openai.yaml");
+  const sources = await read("plugins/content-radar/skills/content-radar-sources/agents/openai.yaml");
   assert.match(setup, /\$content-radar-setup/u);
   assert.match(sources, /\$content-radar-sources/u);
 });

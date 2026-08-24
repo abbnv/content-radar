@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import test from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
-const skillRoot = join(root, "skills/content-radar");
+const skillRoot = join(root, "plugins/content-radar/skills/content-radar");
 
 test("the shipped skill has no Obsidian or Vault runtime dependency", async () => {
   const files = execFileSync("rg", ["--files", skillRoot], { encoding: "utf8" })

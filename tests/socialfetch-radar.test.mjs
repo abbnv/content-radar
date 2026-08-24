@@ -7,8 +7,8 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const fetchScript = join(root, "skills/content-radar/scripts/x/fetch.ts");
-const normalizeScript = join(root, "skills/content-radar/scripts/x/normalize.ts");
+const fetchScript = join(root, "plugins/content-radar/skills/content-radar/scripts/x/fetch.ts");
+const normalizeScript = join(root, "plugins/content-radar/skills/content-radar/scripts/x/normalize.ts");
 
 function runTsx(script, args = [], options = {}) {
   return spawnSync("npx", ["--yes", "tsx", script, ...args], {

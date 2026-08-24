@@ -6,8 +6,8 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
-const configScript = join(root, "skills/content-radar/scripts/config.ts");
-const profileScript = join(root, "skills/content-radar/scripts/profile.ts");
+const configScript = join(root, "plugins/content-radar/skills/content-radar/scripts/config.ts");
+const profileScript = join(root, "plugins/content-radar/skills/content-radar/scripts/profile.ts");
 
 function run(home, script, args) {
   return spawnSync("npx", ["tsx", script, ...args], {

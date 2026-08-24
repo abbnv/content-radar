@@ -24,8 +24,8 @@
 ### Task 1: Copy and rebrand the plugin
 
 **Files:**
-- Modify: `.codex-plugin/plugin.json`
-- Create: `skills/content-radar/**`
+- Modify: `plugins/content-radar/.codex-plugin/plugin.json`
+- Create: `plugins/content-radar/skills/content-radar/**`
 - Create: `tests/**`
 
 **Interfaces:**
@@ -40,8 +40,8 @@
 ### Task 2: Add the local configuration and source contract with TDD
 
 **Files:**
-- Create: `skills/content-radar/scripts/config.ts`
-- Create: `skills/content-radar/scripts/sources.ts`
+- Create: `plugins/content-radar/skills/content-radar/scripts/config.ts`
+- Create: `plugins/content-radar/skills/content-radar/scripts/sources.ts`
 - Create: `tests/config-content-radar.test.mjs`
 - Create: `tests/sources-content-radar.test.mjs`
 
@@ -57,10 +57,10 @@
 ### Task 3: Add configurable date windows with TDD
 
 **Files:**
-- Create: `skills/content-radar/scripts/period.ts`
-- Modify: `skills/content-radar/scripts/x/fetch.ts`
-- Modify: `skills/content-radar/scripts/telegram/fetch.ts`
-- Modify: `skills/content-radar/scripts/youtube/fetch.ts`
+- Create: `plugins/content-radar/skills/content-radar/scripts/period.ts`
+- Modify: `plugins/content-radar/skills/content-radar/scripts/x/fetch.ts`
+- Modify: `plugins/content-radar/skills/content-radar/scripts/telegram/fetch.ts`
+- Modify: `plugins/content-radar/skills/content-radar/scripts/youtube/fetch.ts`
 - Test: `tests/period-content-radar.test.mjs`
 - Modify: existing SocialFetch tests.
 
@@ -77,10 +77,10 @@
 ### Task 4: Remove Vault storage and add personal scoring
 
 **Files:**
-- Modify: `skills/content-radar/SKILL.md`
-- Modify: `skills/content-radar/references/output-format.md`
-- Modify: `skills/content-radar/references/editorial-scoring.md`
-- Modify: templates under `skills/content-radar/assets/templates/`
+- Modify: `plugins/content-radar/skills/content-radar/SKILL.md`
+- Modify: `plugins/content-radar/skills/content-radar/references/output-format.md`
+- Modify: `plugins/content-radar/skills/content-radar/references/editorial-scoring.md`
+- Modify: templates under `plugins/content-radar/skills/content-radar/assets/templates/`
 - Modify: collection script config types and paths.
 
 **Interfaces:**
@@ -96,12 +96,12 @@
 ### Task 5: Add setup and source-management skills
 
 **Files:**
-- Create: `skills/content-radar-setup/SKILL.md`
-- Create: `skills/content-radar-setup/agents/openai.yaml`
-- Create: `skills/content-radar-setup/references/setup-flow.md`
-- Create: `skills/content-radar-sources/SKILL.md`
-- Create: `skills/content-radar-sources/agents/openai.yaml`
-- Modify: `.codex-plugin/plugin.json`
+- Create: `plugins/content-radar/skills/content-radar-setup/SKILL.md`
+- Create: `plugins/content-radar/skills/content-radar-setup/agents/openai.yaml`
+- Create: `plugins/content-radar/skills/content-radar-setup/references/setup-flow.md`
+- Create: `plugins/content-radar/skills/content-radar-sources/SKILL.md`
+- Create: `plugins/content-radar/skills/content-radar-sources/agents/openai.yaml`
+- Modify: `plugins/content-radar/.codex-plugin/plugin.json`
 
 **Interfaces:**
 - Setup invokes the config/source CLIs and checks the external `ego-browser` command.
@@ -118,7 +118,7 @@
 - Create: `README.md`
 - Create: `LICENSE`
 - Modify: `.gitignore`
-- Modify: `.codex-plugin/plugin.json`
+- Modify: `plugins/content-radar/.codex-plugin/plugin.json`
 
 **Interfaces:**
 - Produces: a public GitHub repository at `https://github.com/abbnv/content-radar`.

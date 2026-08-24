@@ -3,6 +3,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { parsePeriodArgs, type Period } from "../period.ts";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -32,7 +33,6 @@ const EXPECTED_ENDPOINT =
   "https://api.socialfetch.dev/v1/telegram/channels/{handle}/posts";
 const CREDIT_COST_PER_PAGE = 1;
 const REQUEST_TIMEOUT_MS = 30_000;
-const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 function fail(message: string): never {
   console.error(`[content-radar] ${message}`);
@@ -82,24 +82,22 @@ function positiveInteger(value: unknown, field: string, maximum?: number): numbe
 function parseArgs(args: string[]): {
   handles: string[];
   dryRun: boolean;
-  now: Date;
+  period: Period;
   confirmedCredits: number | null;
 } {
+  let period: Period;
+  try {
+    ({ period, remaining: args } = parsePeriodArgs(args));
+  } catch (error) {
+    fail(error instanceof Error ? error.message : String(error));
+  }
   const handles: string[] = [];
   let dryRun = false;
-  let now = new Date();
   let confirmedCredits: number | null = null;
   for (let index = 0; index < args.length; index += 1) {
     const value = args[index];
     if (value === "--dry-run") {
       dryRun = true;
-      continue;
-    }
-    if (value === "--now") {
-      const parsed = new Date(args[index + 1] ?? "");
-      if (Number.isNaN(parsed.getTime())) fail("--now requires an ISO timestamp.");
-      now = parsed;
-      index += 1;
       continue;
     }
     if (value === "--confirm-credits") {
@@ -116,7 +114,7 @@ function parseArgs(args: string[]): {
     if (handle) handles.push(handle);
   }
   const unique = new Map(handles.map((handle) => [handle.toLowerCase(), handle]));
-  return { handles: [...unique.values()], dryRun, now, confirmedCredits };
+  return { handles: [...unique.values()], dryRun, period, confirmedCredits };
 }
 
 function safeReason(error: unknown): string {
@@ -245,7 +243,7 @@ async function fetchChannel(options: {
 }
 
 async function main(): Promise<void> {
-  const { handles, dryRun, now, confirmedCredits } = parseArgs(process.argv.slice(2));
+  const { handles, dryRun, period: resolvedPeriod, confirmedCredits } = parseArgs(process.argv.slice(2));
   if (handles.length === 0) fail("Pass one or more Telegram channel handles.");
 
   let config: Config;
@@ -265,8 +263,8 @@ async function main(): Promise<void> {
   const maxCredits = positiveInteger(config.telegram_max_credits_per_run, "telegram_max_credits_per_run");
   const minimumFirstPageCredits = handles.length * CREDIT_COST_PER_PAGE;
 
-  const cutoff = new Date(now.getTime() - WINDOW_MS);
-  const period = { start: cutoff.toISOString(), end: now.toISOString() };
+  const period = { start: resolvedPeriod.start, end: resolvedPeriod.end };
+  const cutoff = new Date(period.start);
   if (dryRun) {
     process.stdout.write(`${JSON.stringify({
       mode: "dry-run",

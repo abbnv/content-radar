@@ -64,6 +64,20 @@ test("dry-run describes the exact weekly SocialFetch budget without reading the 
   });
 });
 
+test("X dry-run uses a requested rolling date window", async () => {
+  const home = await configuredHome();
+  const result = runTsx(
+    fetchScript,
+    ["--dry-run", "--now", "2026-08-24T12:00:00Z", "--days", "14", "openai"],
+    { env: { ...process.env, HOME: home } },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).period, {
+    start: "2026-08-10T12:00:00.000Z",
+    end: "2026-08-24T12:00:00.000Z",
+  });
+});
+
 test("X dry-run reports an insufficient cap before any network access", async () => {
   const home = await configuredHome();
   const handles = Array.from({ length: 11 }, (_, index) => `founder_${index}`);

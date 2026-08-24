@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Radar"
+  short_description: "Находит сильные темы в X, Telegram, YouTube и на сайтах"
+  default_prompt: "Use $content-radar to собери радар по X, Telegram, YouTube и сайтам."

@@ -1,0 +1,13 @@
+{
+  "vault_path": "/path/to/profitable-content",
+  "x_profile_tweets_api_url": "https://api.socialfetch.dev/v1/twitter/profiles/{handle}/tweets",
+  "x_page_limit": 100,
+  "x_max_pages_per_account": 5,
+  "x_max_credits_per_run": 20,
+  "telegram_channel_posts_api_url": "https://api.socialfetch.dev/v1/telegram/channels/{handle}/posts",
+  "telegram_max_pages_per_channel": 5,
+  "telegram_max_credits_per_run": 20,
+  "youtube_channel_videos_api_url": "https://api.socialfetch.dev/v1/youtube/channels/videos",
+  "youtube_max_pages_per_channel": 5,
+  "youtube_max_credits_per_run": 20
+}

@@ -1,18 +1,27 @@
 {
   "name": "content-radar",
   "version": "0.1.0",
-  "description": "Content Radar plugin",
+  "description": "Personal cross-platform content radar for X, Telegram, YouTube, and news sites.",
   "author": {
-    "name": "Local developer"
+    "name": "Aleksandr Bubnov",
+    "url": "https://github.com/abbnv"
   },
+  "homepage": "https://github.com/abbnv/content-radar",
+  "repository": "https://github.com/abbnv/content-radar",
+  "license": "MIT",
+  "keywords": ["content-research", "editorial-radar", "telegram", "youtube", "x"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Content Radar",
-    "shortDescription": "Use Content Radar in Codex.",
-    "longDescription": "Content Radar adds a local Codex plugin scaffold.",
-    "developerName": "Local developer",
+    "shortDescription": "Find relevant content across your trusted sources.",
+    "longDescription": "Build a personal, human-reviewed content radar across X, Telegram, YouTube, and news sites with configurable topics, sources, scoring, and date ranges.",
+    "developerName": "Aleksandr Bubnov",
     "category": "Productivity",
-    "capabilities": [],
-    "defaultPrompt": "Help me use Content Radar."
+    "capabilities": ["Research", "Write"],
+    "defaultPrompt": [
+      "Set up Content Radar for my topics and sources.",
+      "Show my Content Radar sources.",
+      "Collect my Content Radar for the last 7 days."
+    ]
   }
 }

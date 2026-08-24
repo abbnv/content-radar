@@ -1,0 +1,22 @@
+---
+created_at: null
+platform: x
+coverage: weekly_window
+period_utc: null
+scoring_version: editorial-potential-v2+x-attention-v1
+---
+
+# X radar snapshot — YYYY-MM-DD
+
+| Editorial | Attention | Confidence | Тема материала | Почему цепляет | Форматы | Статус |
+|---:|---:|---|---|---|---|---|
+
+## Подробности
+
+> [!idea] topic_id — Тема материала
+> **Суть:** 2–3 предложения с конкретной фактурой.
+> **Research:** Одно главное следующее действие.
+> **Источники:** primary и все дополнительные source URLs.
+> **Breakdown:** interestingness —; discussion_energy —; audience_match —; content_fuel —; payoff —.
+> **Metadata:** author · type · source_nature.
+> **Metrics:** X reactions и coverage basis.

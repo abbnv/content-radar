@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Radar Sources"
+  short_description: "Manage Content Radar sources by platform"
+  default_prompt: "Use $content-radar-sources to show or update my radar sources."

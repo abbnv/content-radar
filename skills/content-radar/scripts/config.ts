@@ -39,6 +39,12 @@ function parseArgs(values: string[]): Arguments {
 async function init(topics: string | null, apiKey: string | null): Promise<void> {
   if (!topics) fail("init requires --topics.");
   if (!apiKey) fail("init requires --api-key.");
+  try {
+    await readFile(CONFIG_PATH);
+    fail(`Content Radar is already configured at ${CONFIG_DIR}.`);
+  } catch (error) {
+    if (!(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") throw error;
+  }
   const dataDir = join(CONFIG_DIR, "data");
   await mkdir(CONFIG_DIR, { recursive: true, mode: 0o700 });
   await chmod(CONFIG_DIR, 0o700);

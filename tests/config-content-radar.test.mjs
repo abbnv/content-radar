@@ -70,3 +70,17 @@ test("show returns the profile and config but never returns secrets", async () =
   assert.equal(shown.profile.topics, "B2B marketing");
   assert.equal(shown.secrets.socialfetch_api_key_configured, true);
 });
+
+test("init refuses to overwrite an existing user profile", async () => {
+  const home = await mkdtemp(join(tmpdir(), "content-radar-config-existing-"));
+  assert.equal(run(home, ["init", "--topics", "Original topics", "--api-key", "sf_original"]).status, 0);
+
+  const second = run(home, ["init", "--topics", "Replacement", "--api-key", "sf_replacement"]);
+  assert.equal(second.status, 1);
+  assert.match(second.stderr, /already configured/iu);
+  const profile = JSON.parse(await readFile(join(home, ".config/content-radar/profile.json"), "utf8"));
+  const env = await readFile(join(home, ".config/content-radar/.env"), "utf8");
+  assert.equal(profile.topics, "Original topics");
+  assert.match(env, /sf_original/u);
+  assert.doesNotMatch(env, /sf_replacement/u);
+});

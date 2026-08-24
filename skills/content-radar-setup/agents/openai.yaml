@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Radar Setup"
+  short_description: "Configure browser, topics, sources, and scoring"
+  default_prompt: "Use $content-radar-setup to configure Content Radar step by step."

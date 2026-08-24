@@ -109,7 +109,7 @@
 
 - [ ] Write failing contract tests for exact setup order, the simple topics question, all four “Skip” prompts, browser dependency checks, dry-run tests, and source-management prompts.
 - [ ] Run and confirm the contract fails.
-- [ ] Create the skills and focused references.
+- [x] Create the skills and focused references.
 - [ ] Run skill validation and contract tests until green.
 
 ### Task 6: Installation documentation, validation, and publication

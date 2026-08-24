@@ -32,10 +32,10 @@
 - Consumes: source working tree at `/Users/aleksandrbubnov/plugins/skill-profitable-radar`.
 - Produces: isolated plugin tree named `content-radar` with no source-repo mutations.
 
-- [ ] Copy the current source skill, tests, and relevant documentation without `.git`.
-- [ ] Rename the skill directory and all runtime config prefixes to `content-radar`.
-- [ ] Update the plugin manifest to strict semver, repository metadata, and UI prompts.
-- [ ] Run the original test suite and record only failures caused by intentional contract changes.
+- [x] Copy the current source skill, tests, and relevant documentation without `.git`.
+- [x] Rename the skill directory and all runtime config prefixes to `content-radar`.
+- [x] Update the plugin manifest to strict semver, repository metadata, and UI prompts.
+- [x] Run the original test suite and record only failures caused by intentional contract changes.
 
 ### Task 2: Add the local configuration and source contract with TDD
 
@@ -49,10 +49,10 @@
 - Produces: `config.ts init|check|show` and `sources.ts list|add|remove|enable|disable|validate` commands.
 - Persists: `config.json`, `profile.json`, `sources.json`, `.env`, and data directories under a configurable home directory.
 
-- [ ] Write failing tests for secure bootstrap files, no-secret output, empty/skipped platforms, normalization, duplicate rejection, and state changes.
-- [ ] Run the focused tests and confirm they fail because commands do not exist.
-- [ ] Implement the smallest scripts satisfying the tested CLI contracts.
-- [ ] Run focused and existing tests until green.
+- [x] Write failing tests for secure bootstrap files, no-secret output, empty/skipped platforms, normalization, duplicate rejection, and state changes.
+- [x] Run the focused tests and confirm they fail because commands do not exist.
+- [x] Implement the smallest scripts satisfying the tested CLI contracts.
+- [x] Run focused and existing tests until green.
 
 ### Task 3: Add configurable date windows with TDD
 
@@ -68,11 +68,11 @@
 - Produces: `resolvePeriod({ now, days, start, end, confirmLongPeriod }): { start, end, days }`.
 - Fetch CLIs accept `--days`, or both `--start` and `--end`; dry-run prints the resolved interval.
 
-- [ ] Write failing tests for seven-day default, custom days, explicit dates, mutually exclusive arguments, inverted ranges, future endpoints, and confirmation above 30 days.
-- [ ] Run focused tests and confirm expected failures.
-- [ ] Implement `period.ts` and wire all three fetch scripts to it.
-- [ ] Update browser references and coverage language to use the resolved interval.
-- [ ] Run focused and full tests until green.
+- [x] Write failing tests for seven-day default, custom days, explicit dates, mutually exclusive arguments, inverted ranges, future endpoints, and confirmation above 30 days.
+- [x] Run focused tests and confirm expected failures.
+- [x] Implement `period.ts` and wire all three fetch scripts to it.
+- [x] Update browser references and coverage language to use the resolved interval.
+- [x] Run focused and full tests until green.
 
 ### Task 4: Remove Vault storage and add personal scoring
 
@@ -87,11 +87,11 @@
 - Consumes: `profile.json` and `sources.json` from Task 2.
 - Produces: platform artifacts below `~/.config/content-radar/data/` and scoring based on the user's topics.
 
-- [ ] Write a failing contract test rejecting Obsidian/Vault references and requiring profile-driven scoring and local output paths.
-- [ ] Run it and verify the copied skill fails.
-- [ ] Rewrite the main workflow and references around local JSON sources and data directories.
-- [ ] Replace `vault_path` validation with `data_dir` and profile/source validation.
-- [ ] Run contract and full tests until green.
+- [x] Write a failing contract test rejecting Obsidian/Vault references and requiring profile-driven scoring and local output paths.
+- [x] Run it and verify the copied skill fails.
+- [x] Rewrite the main workflow and references around local JSON sources and data directories.
+- [x] Replace `vault_path` validation with `data_dir` and profile/source validation.
+- [x] Run contract and full tests until green.
 
 ### Task 5: Add setup and source-management skills
 
@@ -107,10 +107,10 @@
 - Setup invokes the config/source CLIs and checks the external `ego-browser` command.
 - Source management invokes `sources.ts` without directly editing JSON.
 
-- [ ] Write failing contract tests for exact setup order, the simple topics question, all four “Skip” prompts, browser dependency checks, dry-run tests, and source-management prompts.
-- [ ] Run and confirm the contract fails.
+- [x] Write failing contract tests for exact setup order, the simple topics question, all four “Skip” prompts, browser dependency checks, dry-run tests, and source-management prompts.
+- [x] Run and confirm the contract fails.
 - [x] Create the skills and focused references.
-- [ ] Run skill validation and contract tests until green.
+- [x] Run skill validation and contract tests until green.
 
 ### Task 6: Installation documentation, validation, and publication
 
@@ -123,7 +123,7 @@
 **Interfaces:**
 - Produces: a public GitHub repository at `https://github.com/abbnv/content-radar`.
 
-- [ ] Document clone/plugin installation, Node/tsx, external ego-browser setup, SocialFetch key setup, tests, onboarding, starter prompts, and updates.
-- [ ] Run all Node tests, skill quick validators, plugin validator, secret scan, and Obsidian/Vault scan.
-- [ ] Initialize Git, commit the verified tree, create the public GitHub repository, and push `main`.
-- [ ] Re-read the design and verify every requirement against files and executable tests.
+- [x] Document clone/plugin installation, Node/tsx, external ego-browser setup, SocialFetch key setup, tests, onboarding, starter prompts, and updates.
+- [x] Run all Node tests, skill quick validators, plugin validator, secret scan, and Obsidian/Vault scan.
+- [x] Initialize Git, commit the verified tree, create the public GitHub repository, and push `main`.
+- [x] Re-read the design and verify every requirement against files and executable tests.

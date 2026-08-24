@@ -24,7 +24,7 @@ async function configuredHome(token = "replace_me") {
   await writeFile(
     join(configDir, "config.json"),
     JSON.stringify({
-      vault_path: "/tmp/test-vault",
+      data_dir: join(configDir, "data"),
       x_profile_tweets_api_url:
         "https://api.socialfetch.dev/v1/twitter/profiles/{handle}/tweets",
       x_page_limit: 100,

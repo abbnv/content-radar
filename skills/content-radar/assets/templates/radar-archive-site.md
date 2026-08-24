@@ -1,7 +1,7 @@
 ---
 created_at: null
 platform: site
-coverage: weekly_window
+coverage: requested_window
 period_utc: null
 scoring_version: editorial-potential-v2+site-attention-v1
 ---

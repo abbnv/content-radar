@@ -1,6 +1,6 @@
 # Site sources
 
-<!-- Bootstrap template: copy to <vault_path>/radar/sources/site.md only when that Vault file does not exist. -->
+<!-- Example only. Add working sources through scripts/sources.ts. -->
 
 | handle | link | active |
 |---|---|---:|

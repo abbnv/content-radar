@@ -1,5 +1,5 @@
 {
-  "vault_path": "/path/to/profitable-content",
+  "data_dir": "/absolute/path/to/.config/content-radar/data",
   "x_profile_tweets_api_url": "https://api.socialfetch.dev/v1/twitter/profiles/{handle}/tweets",
   "x_page_limit": 100,
   "x_max_pages_per_account": 5,

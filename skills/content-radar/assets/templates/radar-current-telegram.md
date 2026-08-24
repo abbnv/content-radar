@@ -1,6 +1,6 @@
 ---
 last_updated: null
-coverage: weekly_window
+coverage: requested_window
 period_utc: null
 scoring_version: editorial-potential-v2+telegram-attention-v1
 ---

@@ -8,7 +8,7 @@ import { parsePeriodArgs, type Period } from "../period.ts";
 type JsonRecord = Record<string, unknown>;
 
 type Config = {
-  vault_path?: unknown;
+  data_dir?: unknown;
   telegram_channel_posts_api_url?: unknown;
   telegram_max_pages_per_channel?: unknown;
   telegram_max_credits_per_run?: unknown;
@@ -253,8 +253,8 @@ async function main(): Promise<void> {
     const detail = error instanceof Error ? error.message : String(error);
     fail(`Invalid JSON in ${CONFIG_PATH}. ${detail}`);
   }
-  if (typeof config.vault_path !== "string" || !config.vault_path.trim()) {
-    fail(`Missing non-empty "vault_path" in ${CONFIG_PATH}.`);
+  if (typeof config.data_dir !== "string" || !config.data_dir.trim()) {
+    fail(`Missing non-empty "data_dir" in ${CONFIG_PATH}.`);
   }
   if (config.telegram_channel_posts_api_url !== EXPECTED_ENDPOINT) {
     fail(`"telegram_channel_posts_api_url" must be exactly ${EXPECTED_ENDPOINT}.`);

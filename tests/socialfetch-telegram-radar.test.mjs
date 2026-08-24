@@ -24,7 +24,7 @@ async function configuredHome(token = "replace_me") {
   await writeFile(
     join(configDir, "config.json"),
     JSON.stringify({
-      vault_path: "/tmp/test-vault",
+      data_dir: join(configDir, "data"),
       telegram_channel_posts_api_url:
         "https://api.socialfetch.dev/v1/telegram/channels/{handle}/posts",
       telegram_max_pages_per_channel: 4,

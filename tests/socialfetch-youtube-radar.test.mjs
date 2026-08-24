@@ -24,7 +24,7 @@ async function configuredHome(token = "replace_me") {
   await writeFile(
     join(configDir, "config.json"),
     JSON.stringify({
-      vault_path: "/tmp/test-vault",
+      data_dir: join(configDir, "data"),
       youtube_channel_videos_api_url:
         "https://api.socialfetch.dev/v1/youtube/channels/videos",
       youtube_max_pages_per_channel: 4,

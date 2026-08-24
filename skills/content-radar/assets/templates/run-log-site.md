@@ -11,9 +11,9 @@
 - Editorial: 0 candidate, 0 watch, 0 discarded, 0 topics merged
 - Scoring: editorial-potential-v2+site-attention-v1
 - Cost: free browser collection; no credit confirmation
-- Coverage: rolling seven-day window
+- Coverage: requested date window
 - Checkpoint: created|resumed|deleted|expired
-- Archive: `radar/archive/YYYY/YYYY-MM-DD-site.md`
+- Archive: `archive/YYYY/YYYY-MM-DD-site.md`
 - State: 0 IDs added, 0 pruned
 - Errors: none
 

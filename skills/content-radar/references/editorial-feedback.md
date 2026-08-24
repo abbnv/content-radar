@@ -4,7 +4,7 @@
 
 ## Запись решения
 
-Добавить одну строку в единый `radar/decisions/YYYY-MM.md`. Обязательно сохранить `platform` и `source_urls` из карточки, чтобы решение оставалось связано с исходными постами и могло перейти в будущий research handoff:
+Добавить одну строку в единый `decisions/YYYY-MM.md`. Обязательно сохранить `platform` и `source_urls` из карточки, чтобы решение оставалось связано с исходными постами и могло перейти в будущий research handoff:
 
 - `selected` — человек явно забирает тему;
 - `rejected` — человек отклоняет тему или не выбирает её после завершённого разбора;
@@ -14,7 +14,7 @@
 
 Не менять Editorial Potential, Attention, Confidence или type задним числом только из-за решения редактора. Если человек отдельно критикует сам скоринг, записать комментарий и менять правила лишь по явному запросу.
 
-После записи решений оставить в `radar/current/<platform>.md` только активные `candidate`, `watch`, `selected` и `deferred`. Удалить `rejected` с рабочей доски: их история остаётся в platform archive и едином decision log. После feedback показать человеку отдельные таблицы решений X, Telegram, YouTube и Site, включая rejected, отсортированные по Editorial Potential и Attention.
+После записи решений оставить в `current/<platform>.md` только активные `candidate`, `watch`, `selected` и `deferred`. Удалить `rejected` с рабочей доски: их история остаётся в platform archive и едином decision log. После feedback показать человеку отдельные таблицы решений X, Telegram, YouTube и Site, включая rejected, отсортированные по Editorial Potential и Attention.
 
 ## Месячная калибровка
 

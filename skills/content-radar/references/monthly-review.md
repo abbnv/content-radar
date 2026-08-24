@@ -1,6 +1,6 @@
 # Месячная рефлексия радара
 
-Создавать единый `radar/reviews/YYYY-MM.md`. Читать sources, platform run logs, unified decisions и archives X/Telegram/YouTube/Site. Старые `radar/runs/YYYY-MM-DD.md` учитывать как legacy X logs.
+Создавать единый `reviews/YYYY-MM.md`. Читать sources, platform run logs, unified decisions и archives X/Telegram/YouTube/Site. Старые `runs/YYYY-MM-DD.md` учитывать как legacy X logs.
 
 ## Scoring calibration
 
